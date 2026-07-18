@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, jsonify
 import pdfplumber
+from flask_cors import CORS
 import spacy
 import re
 import os
@@ -8,6 +9,7 @@ from spacy.matcher import PhraseMatcher
 from role_skills import ROLE_SKILLS
 
 app = Flask(__name__)
+CORS(app)
 
 UPLOAD_FOLDER = "uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
@@ -519,8 +521,16 @@ def analyze():
 # Run
 # ----------------------------------
 
+# if __name__ == "__main__":
+
+#     app.run(
+#         debug=True
+#     )
+
+
 if __name__ == "__main__":
 
     app.run(
-        debug=True
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT",5000))
     )
